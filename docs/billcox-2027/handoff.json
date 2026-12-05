@@ -1,0 +1,62 @@
+{
+  "project": "BILLCOX 2027",
+  "updated_utc": "2026-12-05",
+  "baseline_main": "f04334ae656bf136d4fb9430628eb70aeb84550a",
+  "report_reference": "18:00 Asia/Seoul",
+  "roles": {
+    "FOX": "사업 총괄, 원본·전문지식, 최종 승인",
+    "CHESS": "기획, 스토리, 이미지 및 출시 품질 검수",
+    "Codex": "ALL COLLECTOR, 데이터/API, 아카이브·제작 자동화와 검증",
+    "Dot": "자료 분류, 일정, 성과 및 운영 보고"
+  },
+  "results": {
+    "collector": {
+      "status": "read-only export verified",
+      "personal_records": 8,
+      "active_dataset_rows": 452,
+      "production_regression_tests_passed": 2,
+      "product_video_samples": 1,
+      "production_deployed": false
+    },
+    "naver": {
+      "status": "RSS intake verified",
+      "rss_new": 50,
+      "rss_failed": 0,
+      "repeat_unchanged": 50,
+      "html_body_samples_succeeded": 3,
+      "html_body_samples_failed": 0,
+      "media_references_from_three_posts": 83,
+      "display_images_sampled": 3,
+      "display_image_failures": 0,
+      "verified_original_images": 0,
+      "verified_original_videos": 0,
+      "public_index_entries": 0
+    },
+    "studio": {
+      "status": "local workflow verified",
+      "outputs": ["9:16 H.264 MP4", "16:9 H.264 MP4", "4:5 carousel/post", "thumbnail", "Korean/English SRT", "platform drafts"],
+      "review": "approval status, dates, editable metrics and append-only review history verified in disposable database",
+      "publish": "requires FOX approval"
+    },
+    "cloud": {
+      "status": "Cloud verified",
+      "background": "Detached FFmpeg task completed after launch command returned",
+      "app_closed_or_cloud_stopped": "unverified",
+      "continuation": "Branch and recorded commands let another session resume"
+    },
+    "youtube": {"status": "awaiting read authorization", "public_endpoint_result": 403, "analytics_endpoint_result": 401},
+    "instagram": {"status": "awaiting read authorization", "endpoint_error_code": 190, "media_matching": "unverified"},
+    "dot": {"status": "shared handoff published by Codex; Dot read and reply unverified"},
+    "chess": {"status": "role documented; agent read and review unverified"},
+    "report": {"status": "source recorded; existing 6pm automation observed paused"}
+  },
+  "approval_required": ["account access grants", "paid service", "external publishing", "live listing create/delete/price change", "important data deletion", "risky production changes", "private process disclosure"],
+  "next": [
+    {"owner":"Codex","work":"Re-run RSS intake and report change counts; verify a historical backup against the private archive when available"},
+    {"owner":"Dot","work":"Open this branch from Dot's own session and return the section and commit read plus one archive classification check"},
+    {"owner":"CHESS","work":"Review bilingual captions and initial content themes before a public release"},
+    {"owner":"FOX","work":"Select any Naver entries to make public; authorize platform read credentials if live analytics is needed"},
+    {"owner":"Codex","work":"After platform read authorization, verify Insights and YouTube Analytics, then test product matching with selected posts"},
+    {"owner":"Codex","work":"Keep FruitsFamily and marketplace publication, sale synchronization, and operational deployment pending integration verification"}
+  ]
+}

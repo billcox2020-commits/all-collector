@@ -1,0 +1,4 @@
+vault/
+exports/
+studio.sqlite*
+__pycache__/
