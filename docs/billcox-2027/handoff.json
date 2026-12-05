@@ -30,11 +30,27 @@
       "display_image_failures": 0,
       "verified_original_images": 0,
       "verified_original_videos": 0,
-      "public_index_entries": 0
+      "public_index_entries": 0,
+      "original_image_samples_attempted": 3,
+      "original_image_sample_failures": 3,
+      "rss_dates": [
+        "2025-05-27",
+        "2026-11-03"
+      ],
+      "rss_image_refs": 47,
+      "original_url_http_status": 404,
+      "internal_blog_render_samples": 1
     },
     "studio": {
       "status": "local workflow verified",
-      "outputs": ["9:16 H.264 MP4", "16:9 H.264 MP4", "4:5 carousel/post", "thumbnail", "Korean/English SRT", "platform drafts"],
+      "outputs": [
+        "9:16 H.264 MP4",
+        "16:9 H.264 MP4",
+        "4:5 carousel/post",
+        "thumbnail",
+        "Korean/English SRT",
+        "platform drafts"
+      ],
       "review": "approval status, dates, editable metrics and append-only review history verified in disposable database",
       "publish": "requires FOX approval"
     },
@@ -42,21 +58,62 @@
       "status": "Cloud verified",
       "background": "Detached FFmpeg task completed after launch command returned",
       "app_closed_or_cloud_stopped": "unverified",
-      "continuation": "Branch and recorded commands let another session resume"
+      "continuation": "preflight.py chains RSS, rendering, decoding and private JSONL checkpoints"
     },
-    "youtube": {"status": "awaiting read authorization", "public_endpoint_result": 403, "analytics_endpoint_result": 401},
-    "instagram": {"status": "awaiting read authorization", "endpoint_error_code": 190, "media_matching": "unverified"},
-    "dot": {"status": "shared handoff published by Codex; Dot read and reply unverified"},
-    "chess": {"status": "role documented; agent read and review unverified"},
-    "report": {"status": "source recorded; existing 6pm automation observed paused"}
+    "youtube": {
+      "status": "awaiting read authorization",
+      "public_endpoint_result": 403,
+      "analytics_endpoint_result": 401
+    },
+    "instagram": {
+      "status": "awaiting read authorization",
+      "endpoint_error_code": 190,
+      "media_matching": "catalog ID and URL matching verified on synthetic captions; live data unverified",
+      "export": "25 media metadata entries, mocked API response verified"
+    },
+    "dot": {
+      "status": "shared handoff published by Codex; Dot read and reply unverified"
+    },
+    "chess": {
+      "status": "role documented; agent read and review unverified"
+    },
+    "report": {
+      "status": "source recorded; existing 6pm automation observed paused"
+    }
   },
-  "approval_required": ["account access grants", "paid service", "external publishing", "live listing create/delete/price change", "important data deletion", "risky production changes", "private process disclosure"],
+  "approval_required": [
+    "account access grants",
+    "paid service",
+    "external publishing",
+    "live listing create/delete/price change",
+    "important data deletion",
+    "risky production changes",
+    "private process disclosure"
+  ],
   "next": [
-    {"owner":"Codex","work":"Re-run RSS intake and report change counts; verify a historical backup against the private archive when available"},
-    {"owner":"Dot","work":"Open this branch from Dot's own session and return the section and commit read plus one archive classification check"},
-    {"owner":"CHESS","work":"Review bilingual captions and initial content themes before a public release"},
-    {"owner":"FOX","work":"Select any Naver entries to make public; authorize platform read credentials if live analytics is needed"},
-    {"owner":"Codex","work":"After platform read authorization, verify Insights and YouTube Analytics, then test product matching with selected posts"},
-    {"owner":"Codex","work":"Keep FruitsFamily and marketplace publication, sale synchronization, and operational deployment pending integration verification"}
+    {
+      "owner": "Codex",
+      "work": "Re-run RSS intake and report change counts; verify a historical backup against the private archive when available"
+    },
+    {
+      "owner": "Dot",
+      "work": "Open this branch from Dot's own session and return the section and commit read plus one archive classification check"
+    },
+    {
+      "owner": "CHESS",
+      "work": "Review bilingual captions and initial content themes before a public release"
+    },
+    {
+      "owner": "FOX",
+      "work": "Select any Naver entries to make public; authorize platform read credentials if live analytics is needed"
+    },
+    {
+      "owner": "Codex",
+      "work": "After platform read authorization, verify Insights and YouTube Analytics, then test product matching with selected posts"
+    },
+    {
+      "owner": "Codex",
+      "work": "Keep FruitsFamily and marketplace publication, sale synchronization, and operational deployment pending integration verification"
+    }
   ]
 }

@@ -12,21 +12,25 @@ PLATFORMS = {"YouTube Shorts": "youtube", "YouTube 롱폼": "youtube",
              "Instagram Reels": "instagram", "Instagram 게시물": "instagram", "Instagram 캐러셀": "instagram"}
 
 
-def load_product(repo, product_id):
+def public_products(repo):
     def data(name):
         return json.loads((repo / "data" / f"{name}.json").read_text())
 
     changes = data("admin-overrides")
-    if product_id in changes["hidden_ids"]:
-        raise ValueError("Hidden records are excluded")
-    products = data("personal-posts")["items"] + [
-        row for row in data("bunjang-active")["items"] if row.get("status") == "for_sale"]
-    matches = [row for row in products if row["id"] == product_id]
+    hidden = set(changes["hidden_ids"])
+    personal = data("personal-posts")["items"]
+    active = [row for row in data("bunjang-active")["items"] if row.get("status") == "for_sale"]
+    for row in personal + active:
+        if row["id"] not in hidden:
+            yield {**row, **changes["overrides"].get(row["id"], {}),
+                   "id": row["id"], "source": row.get("source")}
+
+
+def load_product(repo, product_id):
+    matches = [row for row in public_products(repo) if row["id"] == product_id]
     if len(matches) != 1:
         raise ValueError("Expected exactly one eligible product")
-    original = matches[0]
-    return {**original, **changes["overrides"].get(product_id, {}),
-            "id": original["id"], "source": original.get("source")}
+    return matches[0]
 
 
 def tracked(link, product_id, platform):
