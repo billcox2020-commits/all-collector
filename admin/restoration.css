@@ -1,0 +1,7 @@
+#restoration{padding:16px 0;border-bottom:1px solid #888;max-height:62vh;overflow:auto;flex:none}
+#restoration summary{cursor:pointer;font-weight:bold}
+#rest-form label{display:block;margin:12px 0}
+#rest-form :is(select,textarea,input:not([type=checkbox])){display:block;width:100%;min-width:0;font-size:16px;padding:9px}
+#rest-form button img{width:65px;height:75px;object-fit:contain}
+#rest-form button[type=button]{padding:3px;vertical-align:middle}
+#rest-status{overflow-wrap:anywhere}

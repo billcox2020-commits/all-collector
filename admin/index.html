@@ -9,7 +9,7 @@
 <title>ARCHIVE ADMIN · ALL COLLECTOR</title>
 <link rel="stylesheet" href="admin.css">
 <script src="admin.js" defer></script>
-</head>
+<link rel="stylesheet" href="restoration.css"><script defer src="restoration.js"></script></head>
 <body>
 <header class="topbar">
   <a class="wordmark" href="../">ALL COLLECTOR <span>ARCHIVE ADMIN</span></a>
@@ -50,7 +50,21 @@
   </section>
 
   <section id="workspace" class="workspace" hidden>
-    <aside class="records-panel"><div class="records-head"><div><p class="kicker">ALL RECORDS</p><h1>기록 관리</h1></div><button id="newButton" class="primary" type="button">＋ 새 기록</button></div><div class="search-row"><label class="search"><span class="sr-only">기록 검색</span><input id="searchInput" type="search" placeholder="제목·브랜드·연도 검색"></label><select id="categoryFilter" aria-label="카테고리 필터"><option value="all">ALL</option><option value="shoes">SHOES</option><option value="outer">OUTER</option><option value="top">TOP</option><option value="bottom">BOTTOM</option><option value="etc">ETC</option></select></div><p id="recordCount" class="count"></p><div id="recordList" class="record-list" aria-live="polite"></div></aside>
+    <aside class="records-panel"><div class="records-head"><div><p class="kicker">ALL RECORDS</p><h1>기록 관리</h1></div><button id="newButton" class="primary" type="button">＋ 새 기록</button></div><details id="restoration">
+<summary>＋ 복원 글쓰기 · 수정 / RESTORATION</summary>
+<form id="rest-form">
+<label>글 선택 / Edit<select id="rest-select"><option value="">새 글 / New</option></select></label>
+<label>분류 / Category<select name="category"><option value="sneakers">SNEAKERS · 운동화</option><option value="clothing">CLOTHING · 의류</option></select></label>
+<label>복원 대상 / Item<input required name="title" maxlength="140"></label>
+<label>작업 유형 / Work<input required name="work" maxlength="90"></label>
+<label>작업일 / Date<input required type="date" name="date"></label>
+<label>복원 결과 / Result<textarea required name="result" maxlength="1500" rows="5"></textarea></label>
+<label>BEFORE · 복원 전<input type="file" name="before" multiple accept="image/*"></label><div id="rest-before"></div>
+<label>AFTER · 복원 후<input type="file" name="after" multiple accept="image/*"></label><div id="rest-after"></div>
+<p>각각 1~12장 · 사진을 누르면 글에서 제외됩니다. / Tap to remove.</p>
+<label><input type="checkbox" required> 글과 사진은 공개됩니다. 공법·약품 정보가 없음을 확인했습니다. / Public content reviewed.</label>
+<button class="primary" type="submit">저장 및 공개 / Publish</button>
+</form><p role="status" id="rest-status"></p></details><div class="search-row"><label class="search"><span class="sr-only">기록 검색</span><input id="searchInput" type="search" placeholder="제목·브랜드·연도 검색"></label><select id="categoryFilter" aria-label="카테고리 필터"><option value="all">ALL</option><option value="shoes">SHOES</option><option value="outer">OUTER</option><option value="top">TOP</option><option value="bottom">BOTTOM</option><option value="etc">ETC</option></select></div><p id="recordCount" class="count"></p><div id="recordList" class="record-list" aria-live="polite"></div></aside>
     <section id="editorPanel" class="editor-panel" aria-labelledby="editorTitle"><div class="editor-head"><button id="backButton" class="back" type="button">← 목록</button><div><p id="editorMode" class="kicker">NEW RECORD</p><h2 id="editorTitle">새 기록</h2></div><button id="hideButton" class="danger" type="button" hidden>삭제</button></div>
       <form id="recordForm"><div class="photo-field"><div id="photoPreview" class="photo-preview"><span>사진 미리보기</span></div><label class="file-button">사진 여러 장 선택<input id="imageFile" type="file" accept="image/*" multiple></label><p>여러 장을 한 번에 선택할 수 있습니다. 첫 번째 사진이 대표 사진으로 표시되며, ×를 눌러 제외할 수 있습니다.</p></div>
         <div class="form-fields"><label class="full">제목 <strong>*</strong><input id="titleInput" name="title" required maxlength="180"></label><label>브랜드<input id="brandInput" name="brand" maxlength="80" placeholder="NIKE"></label><label>카테고리<select id="categoryInput" name="category"><option value="shoes">SHOES</option><option value="outer">OUTER</option><option value="top">TOP</option><option value="bottom">BOTTOM</option><option value="etc">ETC</option></select></label><label>연도<input id="yearInput" name="year" inputmode="numeric" pattern="[0-9]*" placeholder="1994"></label><label>사이즈<input id="sizeInput" name="size" maxlength="40" placeholder="265 / XL"></label><label>상태<select id="statusInput" name="status"><option value="archive">ARCHIVE</option><option value="for_sale">판매 중</option><option value="reserved">예약 중</option><option value="sold">SOLD</option></select></label><label>표시 문구<input id="statusTextInput" name="status_text" maxlength="60" placeholder="DEAD STOCK / NDS"></label><label>가격(원)<input id="priceInput" name="price_krw" inputmode="numeric" pattern="[0-9]*" placeholder="400000"></label><label>게시일<input id="publishedInput" name="published_at" type="date"></label><label class="full">원문 링크<input id="sourceUrlInput" name="source_url" type="url" inputmode="url" autocapitalize="none" placeholder="https://…"></label><label class="full">사진 주소<input id="imageUrlInput" name="image" inputmode="url" autocapitalize="none" placeholder="사진을 새로 올리지 않을 때만 사용"></label><label class="full">설명<textarea id="descriptionInput" name="description" rows="7" maxlength="4000"></textarea></label><label class="check full"><input id="showPriceInput" name="show_price" type="checkbox"><span>가격 표시 허용</span></label></div><div class="savebar"><p id="saveMessage" role="status"></p><button id="saveButton" class="primary" type="submit">저장하고 사이트에 반영</button></div></form>
